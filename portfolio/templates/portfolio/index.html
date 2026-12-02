@@ -1,0 +1,470 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263238;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #102a43;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 8px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            min-height: 570px;
+            background: linear-gradient(135deg, #102a43, #176b87);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .profile-photo {
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin: 10px 0;
+        }
+
+        .hero h2 {
+            font-size: 23px;
+            font-weight: normal;
+        }
+
+        .hero p {
+            margin-top: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #38bdf8;
+            color: #102a43;
+            padding: 12px 28px;
+            margin-top: 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 70px 9%;
+            scroll-margin-top: 75px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #102a43;
+            margin-bottom: 35px;
+        }
+
+        .about-box, .card, .contact-box {
+            background: white;
+            padding: 28px;
+            border-radius: 13px;
+            box-shadow: 0 4px 18px #00000010;
+        }
+
+        .about-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 18px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .card h3 {
+            color: #176b87;
+            margin-bottom: 10px;
+        }
+
+        .skill {
+            margin-bottom: 18px;
+        }
+
+        .skill-bar {
+            height: 12px;
+            background: #dce5ed;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: #168aad;
+        }
+
+        .contact {
+            background: #e8f1f7;
+        }
+
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #ccd6df;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 130px;
+        }
+
+        button {
+            background: #176b87;
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #102a43;
+        }
+
+        footer {
+            background: #102a43;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media(max-width: 750px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            section {
+                padding: 50px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+ <!-- Foto perfil -->
+    <div class="profile-container">
+        <img src="{% static 'images/IMG-20261012-WA4694.jpg' %}"
+             alt="Hau nia foto"
+             class="profile-img">
+    </div>
+
+<header>
+    <div class="logo">My Portfolio_M</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div>
+        {% if profile and profile.foto %}
+            <img class="profile-photo"
+                 src="{{ profile.foto.url }}"
+                 alt="Foto perfil">
+        {% endif %}
+
+     
+
+        {% if profile %}
+            <h1>Ha'u mak {{ profile.naran }}</h1>
+            <h2>{{ profile.profisaun }}</h2>
+            <p>{{ profile.introdusaun }}</p>
+        {% else %}
+            <h1>Welcome to My Portfolio</h1>
+          
+            <p>Ha'u nia informasaun, edukasaun no esperiénsia</p>
+        {% endif %}
+
+        <a href="#about" class="btn">Kona-ba Ha'u</a>
+    </div>
+</section>
+
+<!-- ABOUT ME -->
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-box">
+        {% if profile %}
+            {% if profile.foto %}
+                <img class="about-photo"
+                     src="{{ profile.foto.url }}"
+                     alt="Foto perfil">
+            {% endif %}
+
+            <h3>{{ profile.naran }}</h3>
+            <p>{{ profile.biografia }}</p>
+            <p><strong>Email:</strong> {{ profile.email }}</p>
+            <p><strong>Telefone:</strong> {{ profile.telefone }}</p>
+        {% else %}
+            <p>**Kona-ba Hau (About Me)**
+
+Olá! Hau nia naran mak Merilia de Jesus Soares. Hau mak estudante ida husi UNTL ne'ebé iha interese boot ba área teknolojia informasaun, programasaun komputadór no dezenvolvimentu website.
+
+Hau gosta aprende buat foun, aumenta koñesimentu no dezenvolve kapasidade iha área teknolojia. Hau iha interese atu kria website no sistema ne'ebé bele fó benefísiu ba ema hotu.
+
+Hau aprende uza ferramenta hanesan Figma, HTML, CSS, Python no Django atu dezenvolve projetu dijitál.
+
+Objetivu futuru nian mak sai dezenvolvedór website profisionál ida no kria sistema inovativu ne'ebé bele ajuda komunidade iha moris loroloron.
+
+Obrigadu tanba vizita hau-nia perfil!</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2 class="section-title">Education</h2>
+
+    <div class="cards">
+        {% for item in educations %}
+            <div class="card">
+                <h3>{{ item.instituisaun }}</h3>
+                <p>{{ item.nivel }}</p>
+                <p>{{ item.tinan_hahu }} - {{ item.tinan_remata }}</p>
+            </div>
+        {% empty %}
+            <div class="card">
+                <p>**Edukasaun**
+
+Hau mak estudante ida husi UNTL ne'ebé kontinua dezenvolve hau-nia koñesimentu no kapasidade iha área teknolojia informasaun.
+
+Hau aprende kona-ba teknolojia komputadór, dezenvolvimentu website, programasaun no dezenvolvimentu sistema informátiku.
+
+**Área Estudu:**
+- Teknolojia Informasaun
+- Programasaun Komputadór
+- Dezenvolvimentu Website
+- Dezenvolvimentu Sistema.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="section-title">Skills</h2>
+
+    <div class="cards">
+        {% for item in skills %}
+            <div class="card">
+                <h3>{{ item.naran }}</h3>
+                <p>{{ item.nivel }}%</p>
+                <div class="skill-bar">
+                    <div class="skill-level"
+                         style="width: {{ item.nivel }}%"></div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="card">
+                <p>Dezenvolvimentu Website,
+
+
+
+Programasaun HTML no CSS,
+
+
+
+Python,
+
+
+
+Django,
+
+
+
+
+
+
+
+Uza Komputadór.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="section-title">Projects</h2>
+
+    <div class="cards">
+        {% for item in projects %}
+            <div class="card">
+                <h3>{{ item.naran }}</h3>
+                <p>{{ item.deskrisaun }}</p>
+                <p><strong>Tecnolojia:</strong> {{ item.teknolojia }}</p>
+
+                {% if item.link %}
+                    <a href="{{ item.link }}" target="_blank">
+                        Haree Projetu
+                    </a>
+                {% endif %}
+            </div>
+        {% empty %}
+            <div class="card">
+                <p>**Projetu sira
+
+
+
+**2. Sistema Website ho Django**
+
+Projetu ida-ne'e mak dezenvolvimentu website uza framework Django no linguajen programasaun Python. Objetivu mak aprende kria website ho sistema ne'ebé organizadu no fasil atu uza..</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <h2 class="section-title">Experience</h2>
+
+    <div class="cards">
+        {% for item in experiences %}
+            <div class="card">
+                <h3>{{ item.kargu }}</h3>
+                <p><strong>{{ item.instituisaun }}</strong></p>
+                <p>{{ item.deskrisaun }}</p>
+            </div>
+        {% empty %}
+            <div class="card">
+                <p>**Esperiénsia**
+
+Hau iha esperiénsia iha aprendizajen no dezenvolvimentu projetu teknolojia informasaun, liuliu iha área website no design.
+
+Esperiénsia ne'ebé hau iha:
+
+- Kria protótipu website.
+- Aprende programasaun HTML no CSS.
+- Aprende uza Python no Django.
+- Halo projetu individual no grupu.
+- Aprende rezolve problema tékniku iha dezenvolvimentu website.
+
+Hau kontinua aprende no aumenta hau-nia esperiénsia atu sai dezenvolvedór profisionál ida.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="section-title">Call Me</h2>
+
+    <div class="contact-box">
+        {% if profile %}
+            <p>Email: {{ profile.email }}</p>
+            <p>Telefone: {{ profile.telefone }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Naran</label>
+            <input type="text" name="naran" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Assuntu</label>
+            <input type="text" name="assuntu" required>
+
+            <label>Mensajen</label>
+            <textarea name="mensajen" required></textarea>
+
+            <button type="submit">Haruka Mensajen</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 My Portfolio - Hotu-hotu direitu rezervadu.</p>
+</footer>
+
+</body>
+</html>
